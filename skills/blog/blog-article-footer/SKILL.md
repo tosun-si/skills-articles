@@ -29,7 +29,5 @@ If you enjoyed this article, follow me for more content on AI agents, Google Clo
 - **Label X as `X (Twitter)`**, never a bare `X`: the one-character link was merged into
   the previous line when the list was pasted into the Medium editor.
 - **The intro sentence is adaptable** — tailor the list of topics to the article's nature (e.g. drop "AI agents" for a pure Terraform article, add "Kotlin" for a JVM one). Keep the "If you enjoyed this article, follow me for more content on ...:" shape.
-- On a **dev.to cross-post** of a Medium article:
-  - Set `canonical_url` in the front matter to the Medium URL.
-  - Add at the top: `> *This article was originally published on [Medium (...)](<medium-url>).*`
-  - The footer stays the same (keep the dev.to link in the list).
+- On a **dev.to cross-post**, the footer stays the same (keep the dev.to link in the
+  list); the front matter and the "originally published" line are in `blog-devto-crosspost`.
