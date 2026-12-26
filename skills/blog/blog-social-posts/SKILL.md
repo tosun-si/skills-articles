@@ -9,6 +9,10 @@ Every post must sound like Mazlum, not like a press release: first person, concr
 results, no hype words (*excited to share*, *game-changer*, *revolutionize*), no em
 dash. Write the posts in English unless the community is French-speaking.
 
+Keep the posts next to the article, in `<slug>/social/linkedin.md` of `tosun-si/tech-articles`
+(see `blog-article-writing`): the post, where its image comes from, the planned time and
+the comments.
+
 ## Shared rules
 
 - **Open with the result or the tension**, never with "New article!": "Same prompt.
