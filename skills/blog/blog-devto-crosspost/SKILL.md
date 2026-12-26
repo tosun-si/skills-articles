@@ -5,7 +5,8 @@ description: How to cross-post a Medium article to dev.to - article-devto.md gen
 
 # dev.to cross-post
 
-The Medium article (`article/article.md`) is the source. `article/article-devto.md` is
+The Medium article (`<slug>/article.md` in `tosun-si/tech-articles`, see
+`blog-article-writing`) is the source. `<slug>/article-devto.md` is
 **generated from it**, never edited on its own: the two bodies stay identical except for
 the front matter, the first line and the image URLs.
 
@@ -17,7 +18,7 @@ title: "<same title as on Medium>"
 published: false
 description: "<one or two sentences, ≤ 160 characters, no em dash>"
 tags: ai, googlecloud, python, antigravity
-cover_image: https://raw.githubusercontent.com/<owner>/<repo>/main/article/images/architecture.png
+cover_image: https://raw.githubusercontent.com/tosun-si/tech-articles/main/<slug>/images/architecture.png
 canonical_url: https://medium.com/@mazlum.tosun/<medium-slug>
 ---
 
@@ -35,7 +36,7 @@ canonical_url: https://medium.com/@mazlum.tosun/<medium-slug>
 ## Images
 
 dev.to does not read relative paths. Every `](images/x.png)` becomes
-`](https://raw.githubusercontent.com/<owner>/<repo>/main/article/images/x.png)`. The
+`](https://raw.githubusercontent.com/tosun-si/tech-articles/main/<slug>/images/x.png)`. The
 repo must be public and the image pushed on `main`; check each URL answers 200:
 
 ```bash
@@ -45,12 +46,12 @@ curl -s -o /dev/null -w "%{http_code}\n" <raw-url>
 ## Generate the file
 
 ```python
-raw = "https://raw.githubusercontent.com/<owner>/<repo>/main/article/images/"
-body = open("article/article.md").read()
+raw = "https://raw.githubusercontent.com/tosun-si/tech-articles/main/<slug>/images/"
+body = open("<slug>/article.md").read()
 _, rest = body.split("\n", 1)                        # drop the "# Title" line
 rest = rest.replace("](images/", f"]({raw}")
 # also drop internal HTML comments such as <!-- Audience: ... -->
-open("article/article-devto.md", "w").write(front_matter + rest)
+open("<slug>/article-devto.md", "w").write(front_matter + rest)
 ```
 
 Regenerate after every change to `article.md`, then diff the bodies: only the image

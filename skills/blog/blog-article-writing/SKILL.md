@@ -41,6 +41,26 @@ The reader must want to try what it shows.
 9. **Resources** (companion repo, tools, previous article), then the footer
    (`blog-article-footer`).
 
+## Where the article lives
+
+Every article lives in [tosun-si/tech-articles](https://github.com/tosun-si/tech-articles),
+never in its companion repository, which keeps only the code:
+
+```text
+<slug>/
+  article.md          Medium version, the source of truth
+  article-devto.md    generated from it (blog-devto-crosspost)
+  social/linkedin.md  the posts (blog-social-posts)
+  images/             architecture.excalidraw + architecture.png
+```
+
+- **`<slug>`**: a short, descriptive kebab-case name (`knowledge-catalog-shared-glossary`),
+  with no date. It is **never renamed**: dev.to reads the images from URLs that contain it.
+- **The README index** gets a row per article, from the first draft: title, status
+  (`draft`, then the Medium link), companion repository. The dates live there.
+- **The companion repository's README** links to the article (`Article: ...`); its
+  `AGENTS.md` / `CLAUDE.md` say where the article is.
+
 ## Honesty rules
 
 - **Claim only what the runs show.** Turn absolute claims ("no agent guesses that") into
