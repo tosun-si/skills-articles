@@ -13,6 +13,9 @@ BLUE, GREEN, YELLOW, VIOLET, RED, GREY = "#a5d8ff", "#b2f2bb", "#ffec99", "#d0bf
 FONT = 5  # Excalifont
 LINE_HEIGHT = 1.25
 GAP = 6
+BOX_SIZE, LABEL_SIZE, TITLE_SIZE = 24, 22, 28
+ARTICLE_WIDTH = 680  # width of a Medium image column, in px
+MIN_READABLE = 11  # smallest text size a reader sees without zooming, in px
 
 
 class Diagram:
@@ -55,10 +58,10 @@ class Diagram:
     def zone(self, eid: str, x: float, y: float, w: float, h: float, title: str, color: str) -> None:
         self.elements.append(self._base("rectangle", eid, x, y, w, h, strokeColor=color,
                                         strokeStyle="dashed", strokeWidth=1, roundness={"type": 3}))
-        self.text(f"{eid}-title", x + 20, y + 14, title, size=24, align="left", color=color)
+        self.text(f"{eid}-title", x + 20, y + 14, title, size=TITLE_SIZE, align="left", color=color)
 
     def box(self, eid: str, x: float, y: float, w: float, h: float, label: str, bg: str,
-            size: int = 17) -> None:
+            size: int = BOX_SIZE) -> None:
         rect = self._base("rectangle", eid, x, y, w, h, backgroundColor=bg, roundness={"type": 3})
         self.elements.append(rect)
         label_el = self.text(f"{eid}-label", x, y, label, size=size, container=eid)
@@ -90,7 +93,7 @@ class Diagram:
         for target in (src, dst):
             self._find(target)["boundElements"].append({"id": eid, "type": "arrow"})
         if label:
-            label_el = self.text(f"{eid}-label", 0, 0, label, size=15, container=eid, color=color)
+            label_el = self.text(f"{eid}-label", 0, 0, label, size=LABEL_SIZE, container=eid, color=color)
             label_el["x"] = (sx + ex) / 2 - label_el["width"] / 2
             label_el["y"] = (sy + ey) / 2 - label_el["height"] / 2
             element["boundElements"].append({"id": label_el["id"], "type": "text"})
@@ -113,10 +116,23 @@ class Diagram:
                                         strokeColor="transparent", fileId=fid, status="saved",
                                         scale=[1, 1], crop=None))
 
+    def readability(self) -> tuple[float, float]:
+        """Canvas width, and the smallest text size once the image is shown ARTICLE_WIDTH px wide."""
+        left = min(e["x"] for e in self.elements)
+        right = max(e["x"] + e["width"] for e in self.elements)
+        width = right - left
+        smallest = min(e["fontSize"] for e in self.elements if e["type"] == "text")
+        return width, smallest * min(1.0, ARTICLE_WIDTH / width)
+
     def save(self, path: str) -> None:
+        width, shown = self.readability()
+        if shown < MIN_READABLE:
+            print(f"WARNING: canvas {width:.0f} px wide: the smallest text shows at {shown:.1f} px in an article "
+                  f"(< {MIN_READABLE}). Narrow the canvas or enlarge the text.")
         document = {"type": "excalidraw", "version": 2, "source": "https://excalidraw.com",
                     "elements": self.elements,
                     "appState": {"gridSize": 20, "viewBackgroundColor": "#ffffff"},
                     "files": self.files}
         Path(path).write_text(json.dumps(document, indent=2), encoding="utf-8")
-        print(f"{len(self.elements)} elements, {len(self.files)} files -> {path}")
+        print(f"{len(self.elements)} elements, {len(self.files)} files, canvas {width:.0f} px, "
+              f"smallest text {shown:.1f} px in an article -> {path}")

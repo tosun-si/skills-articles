@@ -14,7 +14,7 @@ each change, then finished by hand (logos, small moves) and exported to PNG.
 - **One dashed zone per phase**, titled and numbered: `1. Dev time: …`, `2. CI/CD: …`,
   `3. Run time: …`. A zone reads left to right; when the next one has to come back,
   read it right to left (a snake), so no arrow crosses the whole page.
-- **Boxes**: a bold first line (the component), an empty line, 1 to 3 detail lines
+- **Boxes**: a bold first line (the component), an empty line, 1 or 2 detail lines
   (version, command, key setting). Colour by role: green for code and sources, yellow
   for configuration, blue for Google Cloud services, violet for agents and deployers,
   red for checks, grey for people and inputs.
@@ -24,6 +24,22 @@ each change, then finished by hand (logos, small moves) and exported to PNG.
 - **Logos**: the main cloud provider's logo at the top right, the tool logos next to
   their box. Reuse logos already embedded in an earlier diagram; never ship third-party
   logos in this repository.
+
+## Readable in the article
+
+Medium shows an image about 680 px wide, LinkedIn mobile less: a 2,100 px canvas is
+shrunk to a third, and 17 px text becomes 5 px. Readers don't zoom, and a 2x export
+makes the text sharper, not bigger.
+
+- **Every text at least 11 px once shown 680 px wide**: text size ≥ 11 × canvas width / 680.
+- **Aim for a canvas of about 1,300 px** with the defaults of the script: 24 px in the
+  boxes, 22 px on the arrows, 28 px for the zone titles. At 24 px, a 340 px box holds
+  about 24 characters per line.
+- **Narrow the canvas rather than shrink the text**: 1 or 2 detail lines per box, arrow
+  labels of 1 to 3 words, merge a box that adds nothing to the picture. The article
+  shows the commands; the diagram shows the flow.
+- `save` prints the canvas width and the smallest text size in an article, and warns
+  below 11 px.
 
 ## Generate it
 
@@ -36,11 +52,11 @@ sys.path.insert(0, "<path-to-this-skill>/scripts")
 from excalidraw import Diagram, BLUE, GREEN, YELLOW, VIOLET
 
 d = Diagram()
-d.zone("dev", 20, 20, 2000, 470, "1. Dev time: team conventions as Agent Skills", "#1971c2")
-d.box("yaml", 510, 230, 250, 110, "pollen.yaml (committed)\n\nrevision: <sha>\n# v0.6.0", YELLOW)
-d.box("dirs", 910, 230, 250, 110, ".agents/skills/\n\n14 skills · gitignored", GREEN)
+d.zone("dev", 20, 20, 1300, 400, "1. Dev time: team conventions as Agent Skills", "#1971c2")
+d.box("yaml", 300, 180, 330, 140, "pollen.yaml (committed)\n\nrevision: <sha>\n# v0.6.0", YELLOW)
+d.box("dirs", 780, 180, 330, 140, ".agents/skills/\n\n14 skills · gitignored", GREEN)
 d.arrow("a1", "yaml", "right", "dirs", "left", "pollen update")
-d.logo("gcloud", "<earlier>.excalidraw", "f639a55c", 1895, -125, 124, 100)  # file id prefix
+d.logo("gcloud", "<earlier>.excalidraw", "f639a55c", 1196, -125, 124, 100)  # file id prefix
 d.save("<slug>/images/architecture.excalidraw")
 ```
 
